@@ -1,14 +1,584 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Civics &amp; Elections: Signal Pool</title>
-<link rel="stylesheet" href="./assets/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Civic Endurance Crisis — Build Cycle Proposal</title>
+
+  <!-- Google Fonts: Instrument Serif (Regular 400 only) & Overpass -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Overpass:ital,wght@0,200;0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+
+  <style>
+    /* --------------------------------------------------
+       1. Baseline & Design Tokens
+       -------------------------------------------------- */
+    :root {
+      --baseline: 28px;
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-body: 'Overpass', -apple-system, BlinkMacSystemFont, sans-serif;
+      
+      --bg: #FAF9F5;
+      --surface: #FFFFFF;
+      --ink: #121316;
+      --muted: #5C6270;
+      --border: #E2E1DA;
+      --accent: #000000;
+      --tag-bg: #EFEFEA;
+      
+      --max-width: 1360px;
+      --grid-gap: 48px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      padding: 0;
+      margin: 0;
+      line-height: var(--baseline);
+    }
+
+    /* --------------------------------------------------
+       2. Airy 5-Column Grid Mechanics
+       -------------------------------------------------- */
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding-left: 32px;
+      padding-right: 32px;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      column-gap: var(--grid-gap);
+      row-gap: 0;
+      align-items: start;
+    }
+
+    .col-span-5 { grid-column: span 5; }
+    .col-span-4 { grid-column: span 4; }
+    .col-span-3 { grid-column: span 3; }
+    .col-span-2 { grid-column: span 2; }
+    .col-span-1 { grid-column: span 1; }
+
+    .prose-measure {
+      max-width: 58ch;
+      width: 100%;
+    }
+
+    /* --------------------------------------------------
+       3. Typography (Instrument Serif strictly weight 400)
+       -------------------------------------------------- */
+    .eyebrow {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.75rem;
+      line-height: var(--baseline);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: calc(var(--baseline) * 0.75);
+    }
+
+    h1.display-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(3.25rem, 7.5vw, 6.25rem); 
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      margin-top: calc(var(--baseline) * 0.5);
+      margin-bottom: calc(var(--baseline) * 1.5);
+    }
+
+    h2.section-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+      line-height: 1.1;
+      margin-top: calc(var(--baseline) * 2);
+      margin-bottom: calc(var(--baseline) * 1.5);
+    }
+
+    h3.card-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.85rem;
+      line-height: calc(var(--baseline) * 1.25);
+      margin-bottom: calc(var(--baseline) * 0.75);
+    }
+
+    p {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 1.125rem;
+      line-height: calc(var(--baseline) * 1.15);
+      color: var(--ink);
+      margin-bottom: calc(var(--baseline) * 1.25);
+    }
+
+    p.lead {
+      font-size: 1.4rem;
+      line-height: calc(var(--baseline) * 1.5);
+      font-weight: 300;
+      color: #26282E;
+      margin-bottom: calc(var(--baseline) * 2);
+    }
+
+    .index-num {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--muted);
+      margin-right: 8px;
+    }
+
+    /* --------------------------------------------------
+       4. Spacious Editorial Layout Sections
+       -------------------------------------------------- */
+    header.hero {
+      padding-top: calc(var(--baseline) * 4);
+      padding-bottom: calc(var(--baseline) * 3.5);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .border-section {
+      border-bottom: 1px solid var(--border);
+      padding-top: calc(var(--baseline) * 4);
+      padding-bottom: calc(var(--baseline) * 4);
+    }
+
+    blockquote.pull-quote {
+      border-left: 1.5px solid var(--accent);
+      padding-left: 36px;
+      margin-top: calc(var(--baseline) * 2.5);
+      margin-bottom: calc(var(--baseline) * 2.5);
+    }
+
+    blockquote.pull-quote p {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 2.1rem;
+      line-height: 1.3;
+      font-style: italic;
+      color: var(--ink);
+      margin-bottom: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: calc(var(--baseline) * 1.5);
+      margin-bottom: calc(var(--baseline) * 1.5);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: var(--ink);
+    }
+
+    /* --------------------------------------------------
+       5. Non-Overlapping Knowledge Graph Module
+       -------------------------------------------------- */
+    .graph-wrapper {
+      background: #F5F4EF;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: calc(var(--baseline) * 1.5);
+      margin-bottom: var(--baseline);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .graph-stage {
+      width: 100%;
+      height: 440px;
+      position: relative;
+    }
+
+    #graph-svg {
+      width: 100%;
+      height: 100%;
+      user-select: none;
+    }
+
+    .node {
+      cursor: pointer;
+    }
+
+    .node circle {
+      stroke: var(--ink);
+      stroke-width: 1.5px;
+      transition: r 0.25s cubic-bezier(0.16, 1, 0.3, 1), stroke-width 0.2s ease, fill 0.2s ease;
+    }
+
+    .node:hover circle {
+      r: 22px !important;
+      stroke-width: 2.5px;
+    }
+
+    .node text {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      fill: var(--ink);
+      pointer-events: none;
+    }
+
+    .edge {
+      stroke: #CCCCCC;
+      stroke-width: 1px;
+      stroke-dasharray: 4 3;
+      transition: stroke 0.3s ease, stroke-width 0.3s ease;
+    }
+
+    .edge.active {
+      stroke: var(--ink);
+      stroke-width: 2px;
+      stroke-dasharray: none;
+    }
+
+    .graph-inspector {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 24px 32px;
+      min-height: 120px;
+      transition: background-color 0.2s ease;
+    }
+
+    .graph-inspector .tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      background: var(--tag-bg);
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .graph-inspector h4 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.5rem;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .graph-inspector p {
+      font-size: 0.95rem;
+      line-height: 1.45;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    /* --------------------------------------------------
+       6. Responsive Adaptations
+       -------------------------------------------------- */
+    @media (max-width: 1024px) {
+      :root {
+        --grid-gap: 32px;
+      }
+      .grid-5 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .col-span-5, .col-span-4, .col-span-3, .col-span-2, .col-span-1 {
+        grid-column: span 2;
+      }
+      header.hero {
+        padding-top: calc(var(--baseline) * 3);
+        padding-bottom: calc(var(--baseline) * 2.5);
+      }
+      .border-section {
+        padding-top: calc(var(--baseline) * 3);
+        padding-bottom: calc(var(--baseline) * 3);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-5 {
+        grid-template-columns: 1fr;
+      }
+      .col-span-5, .col-span-4, .col-span-3, .col-span-2, .col-span-1 {
+        grid-column: span 1;
+      }
+      .container {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .graph-stage {
+        height: 380px;
+      }
+      .graph-inspector {
+        padding: 20px;
+      }
+      blockquote.pull-quote {
+        padding-left: 20px;
+      }
+    }
+  </style>
 </head>
 <body>
-<main id="report"><p class="loading">Loading…</p></main>
-<script src="./data/site-data.js"></script>
-<script src="./assets/viewer.js"></script>
+
+  <!-- HERO SECTION -->
+  <header class="hero">
+    <div class="container">
+      <div class="grid-5">
+        <div class="col-span-5">
+          <span class="eyebrow">Build Cycle Proposal • Civics &amp; Governance</span>
+          <h1 class="display-title">Democracy is running on empty.<br>Human endurance is non-renewable.</h1>
+        </div>
+        <div class="col-span-3 prose-measure">
+          <p class="lead">Behind every bureaucratic breakdown and polarizing crisis lies a hidden structural truth: our democratic institutions are burning through their most vital resource—the finite, un-scaffolded goodwill of citizens and public servants.</p>
+        </div>
+        <div class="col-span-2">
+          <div class="card" style="margin-top: 12px;">
+            <span class="eyebrow">The Core Argument</span>
+            <p style="font-size: 0.95rem; margin-bottom: 0;">We cannot engineer software for a system whose basic operating premises extract human effort without providing structural return. We must confront the gravity of this problem first.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- KNOWLEDGE GRAPH SECTION -->
+  <section class="border-section">
+    <div class="container">
+      <div class="grid-5">
+        <div class="col-span-5">
+          <span class="eyebrow">01 / Friction Signals &amp; Institutional Paradoxes</span>
+          <h2 class="section-title">The Anatomy of Systemic Failure</h2>
+          <div class="prose-measure">
+            <p>Inspect the web of systemic friction below. Trace how raw operational breakdown directly produces public cynicism, constituent exit, and institutional paralysis.</p>
+          </div>
+        </div>
+
+        <div class="col-span-5">
+          <div class="graph-wrapper">
+            <div class="graph-stage">
+              <svg id="graph-svg" viewBox="0 0 900 380" preserveAspectRatio="xMidYMid meet">
+                <!-- Dynamic Nodes & Edges -->
+              </svg>
+            </div>
+            <div id="graph-inspector" class="graph-inspector">
+              <span class="tag" id="inspect-tag">Crisis Node</span>
+              <h4 id="inspect-title">Hover or tap any node to inspect</h4>
+              <p id="inspect-desc">Select nodes in the graph to unpack the qualitative evidence, structural bottlenecks, and severe failure modes of modern civic infrastructure.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEEP GRAVITY OF THE PROBLEM SITUATION -->
+  <section class="border-section">
+    <div class="container">
+      <div class="grid-5">
+        <div class="col-span-3 prose-measure">
+          <span class="eyebrow">02 / The Crisis of Civic Extraction</span>
+          <h2 class="section-title">A System Built on Unpaid Exhaustion</h2>
+
+          <p>Every day in Washington, DC and local governments across the country, public systems depend on uncompensated human labor to keep the gears turning. Overworked congressional staffers wade through tens of thousands of unorganized constituent messages; local volunteers spend entire evenings navigating hostile zoning boards; and citizens pour hours into public comment periods that vanish into administrative voids.</p>
+
+          <p>This is not an efficiency inconvenience. It is an unsustainable model of <strong>civic extraction</strong>. Instead of functioning as an empowering, responsive partner, government extracts citizen energy while offering minimum clarity or accountability in return.</p>
+
+          <blockquote class="pull-quote">
+            <p>“When participation feels like an endless tax with zero structural reciprocity, citizens do not just get frustrated—they exit. And democracy dies in the silence of that exit.”</p>
+          </blockquote>
+
+          <p>When reasonable people drop out of the process due to sheer exhaustion, the civic domain is abandoned to extreme voices and well-resourced special interests. The result is a dangerous feedback loop where public trust erodes, polarization deepens, and institutional capacity collapses.</p>
+
+          <h2 class="section-title">Why Premature Tech Makes It Worse</h2>
+
+          <p>In the tech sector, the immediate reaction to this crisis is to build tools that automate existing workflows: AI bots that draft instant form letters, automated query summaries, or generic citizen portals. But within a broken frame, fast technology acts as an accelerant to failure.</p>
+
+          <p>Automating an un-scaffolded system simply floods legislative offices with millions of synthetic emails, making genuine human consensus impossible to hear. Before we attempt to engineer software solutions, we must use <strong>Dorstian Frame Innovation</strong> to re-examine the core paradoxes of the problem field itself. If we do not understand the gravity of what is broken, our technology will only speed up the decay.</p>
+        </div>
+
+        <!-- SIDEBAR CARDS: DIMENSIONS OF GRAVITY -->
+        <aside class="col-span-2">
+          <div class="card">
+            <span class="index-num">01</span>
+            <span class="eyebrow" style="display:inline-block;">Gravity Dimension</span>
+            <h3 class="card-title">The Exhaustion Exit</h3>
+            <div class="prose-measure">
+              <p style="font-size: 0.95rem;">Civic engagement has become so cognitively taxing that thoughtful citizens are forced to abandon participation to protect their personal well-being.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="index-num">02</span>
+            <span class="eyebrow" style="display:inline-block;">Gravity Dimension</span>
+            <h3 class="card-title">Institutional Deafness</h3>
+            <div class="prose-measure">
+              <p style="font-size: 0.95rem;">Governing bodies are drowning in unstructured noise, leaving them functionally blind to true public needs while reacting only to crisis-level outrage.</p>
+            </div>
+          </div>
+
+          <div class="card" style="border-color: var(--ink); background: #F4F3ED;">
+            <span class="eyebrow">The Threat</span>
+            <h3 class="card-title">Automated Disillusion</h3>
+            <p style="font-size: 0.95rem;">Unframed AI deployment risks converting democratic discourse into an automated war between AI lobby bots and AI staff filters, erasing human agency entirely.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY VOTING & RECRUITMENT CALL TO ACTION -->
+  <section style="background: var(--ink); color: #FAF9F5; padding: calc(var(--baseline) * 3) 0;">
+    <div class="container">
+      <div class="grid-5" style="align-items: center;">
+        <div class="col-span-3 prose-measure">
+          <span class="eyebrow" style="color: #A0A5B1;">Build Cycle Community Vote</span>
+          <h2 class="card-title" style="color: #FAF9F5; font-size: 2.5rem; margin-bottom: 16px;">
+            Vote to Select This Problem Situation
+          </h2>
+          <p style="color: #CCCCCC; font-size: 1.1rem; margin-bottom: 0;">
+            Help establish a dedicated research pod for this Build Cycle. By voting for this proposal, you greenlight a rigorous Frame Innovation deep-dive to map these civic paradoxes before software development begins.
+          </p>
+        </div>
+        <div class="col-span-2" style="display: flex; flex-direction: column; gap: 16px; justify-content: center;">
+          <a href="#vote" style="display: block; text-align: center; background: #FFFFFF; color: var(--ink); font-family: var(--font-body); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 18px 24px; text-decoration: none; border-radius: 2px; transition: opacity 0.2s;">
+            Cast Vote in Build Cycle →
+          </a>
+          <a href="#pod" style="display: block; text-align: center; border: 1px solid #5C6270; color: #FAF9F5; font-family: var(--font-body); font-weight: 400; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 14px 20px; text-decoration: none; border-radius: 2px;">
+            Join Research Pod
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="padding: calc(var(--baseline) * 3) 0; border-top: 1px solid var(--border);">
+    <div class="container">
+      <div class="grid-5">
+        <div class="col-span-3 prose-measure">
+          <span class="eyebrow">Build Cycle Proposal • Civics &amp; Governance</span>
+          <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 0;">Submitted for community selection. Focused on the systemic crisis of civic endurance and qualitative problem-framing.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- KNOWLEDGE GRAPH SCRIPT -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const graphData = {
+        nodes: [
+          { id: 't1', title: 'Crisis of Civic Extraction', type: 'Systemic Crisis', tier: 3, x: 450, y: 70, desc: 'Institutions treat human goodwill as an infinite resource, extracting energy while offering minimal accountability.' },
+          { id: 't2', title: 'The Exit Dynamic', type: 'Systemic Crisis', tier: 3, x: 700, y: 100, desc: 'Exhausted citizens abandon participation, leaving public space vulnerable to capture by extreme interests.' },
+          { id: 'p1', title: 'Institutional Deafness', type: 'Paradox', tier: 2, x: 280, y: 160, desc: 'Public bodies ask for constituent input but lack any qualitative framework to digest or respect what they receive.' },
+          { id: 'p2', title: 'Automated Noise Threat', type: 'Paradox', tier: 2, x: 540, y: 200, desc: 'Applying generic AI tools to broken channels amplifies synthetic spam, destroying genuine trust.' },
+          { id: 'e1', title: 'Staffer Burnout', type: 'Evidence', tier: 1, x: 160, y: 290, desc: 'Legislative staff leave public service early due to unmanageable workloads and boilerplate workflows.' },
+          { id: 'e2', title: 'Outrage Monopoly', type: 'Evidence', tier: 1, x: 370, y: 310, desc: 'Moderate, highly contextual citizen voices are erased by polarized digital outrage algorithms.' },
+          { id: 'e3', title: 'Unscaffolded Burden', type: 'Evidence', tier: 1, x: 610, y: 300, desc: 'Volunteers and citizens face high administrative complexity without operational scaffolding.' },
+          { id: 'e4', title: 'Generic Black Hole', type: 'Evidence', tier: 1, x: 780, y: 250, desc: 'Heartfelt civic testimony is answered with generic, strategist-approved boilerplate text.' }
+        ],
+        edges: [
+          { source: 't1', target: 'p1' },
+          { source: 't1', target: 'p2' },
+          { source: 't2', target: 'p2' },
+          { source: 'p1', target: 'e1' },
+          { source: 'p1', target: 'e2' },
+          { source: 'p2', target: 'e3' },
+          { source: 't2', target: 'e4' }
+        ]
+      };
+
+      const svg = document.getElementById('graph-svg');
+      const inspectTag = document.getElementById('inspect-tag');
+      const inspectTitle = document.getElementById('inspect-title');
+      const inspectDesc = document.getElementById('inspect-desc');
+
+      // Render Edges
+      graphData.edges.forEach((edge) => {
+        const src = graphData.nodes.find(n => n.id === edge.source);
+        const tgt = graphData.nodes.find(n => n.target === edge.target || n.id === edge.target);
+        
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', src.x);
+        line.setAttribute('y1', src.y);
+        line.setAttribute('x2', tgt.x);
+        line.setAttribute('y2', tgt.y);
+        line.setAttribute('class', 'edge');
+        line.setAttribute('id', `edge-${edge.source}-${edge.target}`);
+        svg.appendChild(line);
+      });
+
+      // Render Nodes
+      graphData.nodes.forEach(node => {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', 'node');
+        g.setAttribute('transform', `translate(${node.x}, ${node.y})`);
+
+        const radius = node.tier === 3 ? 18 : (node.tier === 2 ? 14 : 10);
+        const fillColor = node.tier === 3 ? '#111111' : (node.tier === 2 ? '#666660' : '#FFFFFF');
+
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('r', radius);
+        circle.setAttribute('fill', fillColor);
+
+        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        text.setAttribute('x', radius + 10);
+        text.setAttribute('y', 4);
+        text.textContent = node.title;
+
+        g.appendChild(circle);
+        g.appendChild(text);
+
+        // Interactive Handlers
+        g.addEventListener('click', () => selectNode(node));
+        g.addEventListener('mouseenter', () => {
+          selectNode(node);
+          highlightConnections(node);
+        });
+        g.addEventListener('mouseleave', resetHighlight);
+
+        svg.appendChild(g);
+      });
+
+      function selectNode(node) {
+        inspectTag.textContent = `${node.type} • Tier ${node.tier}`;
+        inspectTitle.textContent = node.title;
+        inspectDesc.textContent = node.desc;
+      }
+
+      function highlightConnections(node) {
+        document.querySelectorAll('.edge').forEach(e => e.classList.remove('active'));
+        graphData.edges.forEach(edge => {
+          if (edge.source === node.id || edge.target === node.id) {
+            const el = document.getElementById(`edge-${edge.source}-${edge.target}`);
+            if (el) el.classList.add('active');
+          }
+        });
+      }
+
+      function resetHighlight() {
+        document.querySelectorAll('.edge').forEach(e => e.classList.remove('active'));
+      }
+    });
+  </script>
 </body>
 </html>
