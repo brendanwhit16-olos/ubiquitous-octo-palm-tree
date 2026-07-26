@@ -194,6 +194,47 @@
       border-color: var(--ink);
     }
 
+    .cta-btn-primary {
+      display: block;
+      text-align: center;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 18px 24px;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    .cta-btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .cta-btn-secondary {
+      display: block;
+      text-align: center;
+      border: 1px solid #5C6270;
+      color: #FAF9F5;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 14px 20px;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .cta-btn-secondary:hover {
+      border-color: #FFFFFF;
+      color: #FFFFFF;
+    }
+
     /* --------------------------------------------------
        5. Non-Overlapping Knowledge Graph Module
        -------------------------------------------------- */
@@ -353,7 +394,8 @@
         <div class="col-span-2">
           <div class="card" style="margin-top: 12px;">
             <span class="eyebrow">The Core Argument</span>
-            <p style="font-size: 0.95rem; margin-bottom: 0;">We cannot engineer software for a system whose basic operating premises extract human effort without providing structural return. We must confront the gravity of this problem first.</p>
+            <p style="font-size: 0.95rem; margin-bottom: 16px;">We cannot engineer software for a system whose basic operating premises extract human effort without providing structural return. We must confront the gravity of this problem first.</p>
+            <a href="https://github.com/brendanwhit16-olos/ubiquitous-octo-palm-tree" target="_blank" rel="noopener" style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); text-decoration: underline;">Open Submission Repo →</a>
           </div>
         </div>
       </div>
@@ -452,18 +494,18 @@
         <div class="col-span-3 prose-measure">
           <span class="eyebrow" style="color: #A0A5B1;">Build Cycle Community Vote</span>
           <h2 class="card-title" style="color: #FAF9F5; font-size: 2.5rem; margin-bottom: 16px;">
-            Vote to Select This Problem Situation
+            Vote to Shortlist This Problem Situation
           </h2>
           <p style="color: #CCCCCC; font-size: 1.1rem; margin-bottom: 0;">
-            Help establish a dedicated research pod for this Build Cycle. By voting for this proposal, you greenlight a rigorous Frame Innovation deep-dive to map these civic paradoxes before software development begins.
+            Shortlist this situation in the Upskilling Labs gallery to establish our Frame Innovation research pod. Together, we will map these civic paradoxes before software development begins.
           </p>
         </div>
         <div class="col-span-2" style="display: flex; flex-direction: column; gap: 16px; justify-content: center;">
-          <a href="#vote" style="display: block; text-align: center; background: #FFFFFF; color: var(--ink); font-family: var(--font-body); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 18px 24px; text-decoration: none; border-radius: 2px; transition: opacity 0.2s;">
-            Cast Vote in Build Cycle →
+          <a href="https://theupskillinglabs.org/cycles/2/proposals" target="_blank" rel="noopener" class="cta-btn-primary">
+            Cast Vote in Gallery →
           </a>
-          <a href="#pod" style="display: block; text-align: center; border: 1px solid #5C6270; color: #FAF9F5; font-family: var(--font-body); font-weight: 400; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 14px 20px; text-decoration: none; border-radius: 2px;">
-            Join Research Pod
+          <a href="https://github.com/brendanwhit16-olos/ubiquitous-octo-palm-tree" target="_blank" rel="noopener" class="cta-btn-secondary">
+            Inspect GitHub Repo
           </a>
         </div>
       </div>
@@ -515,7 +557,7 @@
       // Render Edges
       graphData.edges.forEach((edge) => {
         const src = graphData.nodes.find(n => n.id === edge.source);
-        const tgt = graphData.nodes.find(n => n.target === edge.target || n.id === edge.target);
+        const tgt = graphData.nodes.find(n => n.id === edge.target);
         
         const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
         line.setAttribute('x1', src.x);
